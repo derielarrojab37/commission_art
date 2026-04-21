@@ -92,27 +92,11 @@
     </li>
 
     <li class="nav-item">
-        <a class="nav-link <?= url_is('users*') ? 'active' : '' ?>" href="<?= base_url('/users') ?>">
-            <i class="bi bi-people-fill me-3"></i> <span>Manajemen Users</span>
-        </a>
-    </li>
-
-    <li class="nav-item">
-        <a class="nav-link <?= url_is('pengaduan*') ? 'active' : '' ?>" href="<?= base_url('pengaduan') ?>">
-            <i class="bi bi-chat-left-dots-fill me-3"></i> <span>Pengaduan</span>
-        </a>
-    </li>
-
-    <li class="nav-item">
-        <a class="nav-link <?= url_is('tanggapan*') ? 'active' : '' ?>" href="<?= base_url('tanggapan') ?>">
-            <i class="bi bi-chat-square-check-fill me-3"></i> <span>Tanggapan</span>
-        </a>
-    </li>
-
-    <li class="nav-item">
-        <a class="nav-link <?= url_is('penugasan*') ? 'active' : '' ?>" href="<?= base_url('penugasan') ?>">
-            <i class="bi bi-tools me-3"></i> <span>Penugasan</span>
-        </a>
+            <?php if (session()->get('role') == 'admin' || session()->get('role') == 'petugas') : ?>
+        <a href="<?= base_url('/users') ?>">
+            Users
+        </a><br>
+    <?php endif; ?>
     </li>
 
     <div class="px-4 my-4">
@@ -123,9 +107,11 @@
 
     <?php $idu = session('id_user'); ?>
     <li class="nav-item">
-        <a class="nav-link <?= url_is('users/edit/' . $idu) ? 'active' : '' ?>" href="<?= base_url('users/edit/' . $idu) ?>">
-            <i class="bi bi-person-gear me-3"></i> <span>Account Settings</span>
-        </a>
+            <?php $idu = session('id_user'); ?>
+    <a href="<?= base_url('users/edit/' . $idu) ?>">
+        Setting
+    </a><br>
+           
     </li>
 
     <li class="nav-item">

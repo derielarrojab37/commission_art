@@ -8,7 +8,7 @@ class UsersModel extends Model
 {
     protected $table = 'users';
     protected $primaryKey = 'id_user';
-    protected $allowedFields = ['nama', 'username', 'password', 'role', 'foto'];
+    protected $allowedFields = ['nama', 'email', 'username', 'password', 'role', 'foto'];
 
     public function getUsersByUsername($username)
     {

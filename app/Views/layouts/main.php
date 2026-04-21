@@ -221,7 +221,7 @@
 <body>
     <aside id="sidebar" class="sidebar">
         <div class="sidebar-header">
-            <i class="bi bi-mortarboard-fill me-2"></i><span>FixSchool</span>
+            <i class="bi bi-mortarboard-fill me-2"></i><span>Commission Dvriel Art</span>
         </div>
         <div class="flex-grow-1">
             <?php include(APPPATH . 'Views/layouts/menu.php'); ?>
